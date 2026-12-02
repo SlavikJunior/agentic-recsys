@@ -13,6 +13,38 @@
 
 Исходный RecSys репозиторий: [SlavikJunior/recsys-ecommerce](https://github.com/SlavikJunior/recsys-ecommerce).
 
+## Стек
+
+Python 3.12, PyTorch (OneTrans), numpy/pandas/scipy, FastAPI/uvicorn, pytest и ruff, Docker Compose, Prometheus/Grafana/Alertmanager, GitHub Actions; отчёт собран pandoc+tectonic, диаграммы — Graphviz.
+
+Архитектура сервиса и C4-диаграммы приведены в отчёте части 1 (блок 1, часть 3): тот же RecSys-сервис, для которого здесь измерена современная модель.
+
+## Фрагменты кода
+
+RRF-гибрид baseline (`recsys-ecommerce/src/recsys/models/hybrid.py`), с которым сравнивается OneTrans:
+
+```python
+data = self._require_data()
+for model, weight in zip(self.models, self.weights, strict=True):
+    scores = model.score_users(user_idx).astype(np.float32, copy=True)
+    scores[data.train_csr[user_idx].nonzero()] = -np.inf
+    top = np.argpartition(-scores, self.top_n - 1, axis=1)[:, :self.top_n]
+    order = np.argsort(-np.take_along_axis(scores, top, axis=1), axis=1)
+    ranked = np.take_along_axis(top, order, axis=1)
+    ranks = np.arange(self.top_n, dtype=np.float32)
+    contribution = weight / (self.rrf_k + 1.0 + ranks)
+    np.put_along_axis(
+        fused, ranked,
+        np.take_along_axis(fused, ranked, axis=1) + contribution[None, :],
+        axis=1)
+```
+
+## Выводы
+
+- OneTrans на этом датасете и протоколе проигрывает RRF-гибриду: NDCG@10 0.0115 против 0.0284; отрицательный результат сохранён, а не подменён.
+- Причина — холодный industrial checkpoint и домен Video_Games, а не ошибка протокола: test один, пользователи те же, каталог тот же.
+- Ценность части 2 — воспроизводимое сравнение и честный вывод: современная модель не всегда лучше сильного baseline.
+
 # Фактический эксперимент OneTrans
 
 | Поле | Значение |
