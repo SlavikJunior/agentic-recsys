@@ -1,5 +1,5 @@
 {
-  "created_at": "2026-12-02T15:14:15.675576+00:00",
+  "created_at": "2026-12-02T15:15:28.936894+00:00",
   "mode": "final",
   "runtime_release": {
     "version": "0.2.3",
@@ -23,12 +23,12 @@
   },
   "pdf_referenced_source_archive": {
     "path": "experiment-auditor-source.tar.gz",
-    "sha256": "74479df5655d2267a34b3c3f655978789b12730743ae836c4e90b85b49fdea90"
+    "sha256": "3d06b202175b2e01a79d286cf4665e66bc38179526bc8c18fc7117d7c09c35be"
   },
   "sources": {
     "agentic-recsys": {
       "path": "agentic-recsys-source.tar.gz",
-      "sha256": "367088472f8594564e60e0e631d71f982d2bd87573b9b51b603ac761bd2cf482",
+      "sha256": "6e787cd9083b629b5bd91b78f58709aca6d43dfc03a2a5f61af8f24af6ca0d06",
       "files": {
         "agentic-recsys/.gitignore": {
           "sha256": "81cbf7f99bf36bef6397bc08f8857d98200594cc67f3e38c6c26556848c8fa9a",
@@ -431,8 +431,8 @@
           "bytes": 22734
         },
         "agentic-recsys/src/experiment_auditor/reports.py": {
-          "sha256": "db20a7604fb112e96c0560980f74f4d73d4e4fc8d5f5ddc25fe1187118291312",
-          "bytes": 37100
+          "sha256": "e609aa320c2b2fc846770761bb1ab0b5b51036d0806c5a04bcd7c81ea1524e83",
+          "bytes": 39216
         },
         "agentic-recsys/src/experiment_auditor/telemetry.py": {
           "sha256": "8ea55ed0350722e0a1a44282b274b15b4f369f0aab22c796e3589f5546476b09",
@@ -490,7 +490,7 @@
     },
     "block2-runtime": {
       "path": "block2-runtime-source.tar.gz",
-      "sha256": "9eb6afd1c0f84f674d3de474a1737f6ab63521256e1ba99dd1c1d05204233986",
+      "sha256": "718acb22ed725a4bee62d0b47f4136a931e9edeb2eb7f569664f94273c1908a3",
       "files": {
         "block2-runtime/.gitignore": {
           "sha256": "47c0eaf77a27930fe58ddf1cdf1d0090fd9b51fc8110c44280c266098bd4ac80",
@@ -652,7 +652,7 @@
     },
     "block2-observability": {
       "path": "block2-observability-source.tar.gz",
-      "sha256": "fa3ab5cc6ddb8c44d3e5815f752e1f48faf37f54f36e03c328108066a19fded4",
+      "sha256": "445ab536ac88a593951863431d307592edd33758276d01aa60a51a3925d24109",
       "files": {
         "block2-observability/.gitignore": {
           "sha256": "bb2ab7b5217d9dc436d63027db936cbb3209108361402062f122934a4534ef3e",
@@ -739,7 +739,7 @@
   },
   "evidence": {
     "path": "block2-evidence.tar.gz",
-    "sha256": "cff9cb58551aca2af25361f114e418fe7d96296a937e62b45da48dafffd8dc4c",
+    "sha256": "d4ae58d6e984eb8dcbcd14af1d9542f710be967952991cdddec8b96d627e1d66",
     "files": {
       "agentic-recsys/artifacts/harness-demo-v15/tasks/harness-demo-accept-v15/input-manifest.json": {
         "sha256": "c3a9b1d7439307dadc16d91c93b802230732793712bd1c4467cad20fd1648673",
@@ -2141,16 +2141,16 @@
     "runtime data/log directories"
   ],
   "files": {
-    "block2-agent.pdf": "d34cdb9a2f57c90698df4e10e8146bea09fa37220701372f5446f87caa72abf1",
-    "block2-recsys.pdf": "fdfa1369c48b38c4f74c140bc0dc483021bea9ca35df0e9b76d34d35ccc0ff9a",
-    "block2-evidence.tar.gz": "cff9cb58551aca2af25361f114e418fe7d96296a937e62b45da48dafffd8dc4c",
-    "pdf-build-manifest.json": "ba7f014da6cdc6f5dcc3c43aa3c3704d6d8afcda5cbdbad9dd480094e56c9baf",
-    "experiment-auditor-source.tar.gz": "74479df5655d2267a34b3c3f655978789b12730743ae836c4e90b85b49fdea90",
+    "block2-agent.pdf": "ebae9185869ade44fef2c781a945b7aa41400f9d280e1956d7baed2879732cbb",
+    "block2-recsys.pdf": "237c9b0c9bcdbfa2ca37b693dfb8988985efe6a317bf12b60ee726ac85f5eff4",
+    "block2-evidence.tar.gz": "d4ae58d6e984eb8dcbcd14af1d9542f710be967952991cdddec8b96d627e1d66",
+    "pdf-build-manifest.json": "f5805b52a86da17861c498b4774796262ab12973ea543f49f3ce639fa343ed40",
+    "experiment-auditor-source.tar.gz": "3d06b202175b2e01a79d286cf4665e66bc38179526bc8c18fc7117d7c09c35be",
     "README.md": "c2362aa2a552a4d3a7fdbf2d83d5ec69dd05311cd01cba320e6a5e0013884890",
     "experiment_auditor-0.2.3-py3-none-any.whl": "a81cfba25337183e622e27f4ab929c5ddcdc00e30e19ef0ecd548c8872f34a84",
-    "agentic-recsys-source.tar.gz": "367088472f8594564e60e0e631d71f982d2bd87573b9b51b603ac761bd2cf482",
-    "block2-runtime-source.tar.gz": "9eb6afd1c0f84f674d3de474a1737f6ab63521256e1ba99dd1c1d05204233986",
-    "block2-observability-source.tar.gz": "fa3ab5cc6ddb8c44d3e5815f752e1f48faf37f54f36e03c328108066a19fded4",
+    "agentic-recsys-source.tar.gz": "6e787cd9083b629b5bd91b78f58709aca6d43dfc03a2a5f61af8f24af6ca0d06",
+    "block2-runtime-source.tar.gz": "718acb22ed725a4bee62d0b47f4136a931e9edeb2eb7f569664f94273c1908a3",
+    "block2-observability-source.tar.gz": "445ab536ac88a593951863431d307592edd33758276d01aa60a51a3925d24109",
     "evidence-index.json": "ed6b59ab8b702bbf2bf35310ca1f1a7a8cf22a9aa7430ed009a28d3e12ab8d23"
   }
 }

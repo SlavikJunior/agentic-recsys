@@ -580,6 +580,27 @@ def build_reports(
         "`block2-runtime-source.tar.gz` и `block2-observability-source.tar.gz`; "
         "evidence — `block2-evidence.tar.gz`, контрольные суммы — `SHA256SUMS`.\n\n"
     )
+    agent += (
+        "\n# Ход решения\n\n"
+        "Работа шла от проверяемого контракта к измерениям, а не от текста отчёта. "
+        "Сначала зафиксированы вход и результат аудита (`AuditTask`, источники, "
+        "критерии, бюджеты) и запрет неизвестных полей; это позволило отделить "
+        "корректный ответ от правдоподобного. Затем на одном fixture-наборе "
+        "прогнаны три локальные GGUF-модели: 13 типизированных решений, schema "
+        "probes и четыре agent-run (accept, reject, resume, domain), включая "
+        "намеренное расхождение exact-value.\n\n"
+        "После измерений собран LangGraph-граф с gate, двумя независимыми "
+        "аналитиками, synthesis, cross-family judge и детерминированным "
+        "verifier; checkpoint проверяет fingerprint задачи и допускает resume. "
+        "Параллельно coding harness получил контракт шага, DAG, allowlist "
+        "инструментов и write scopes, а его accept/reject/smoke-прогоны "
+        "выполнены в QEMU. Наблюдаемость подтверждена восемью снимками "
+        "Prometheus, Grafana, Alertmanager и структурных логов.\n\n"
+        "Отчёт собран командой `auditor build-reports` из этих артефактов, а "
+        "`--final` дополнительно проверил evidence-index: 25 критериев, пути и "
+        "SHA256. Поэтому числа, диаграммы и скрины в отчёте относятся к одному "
+        "и тому же прогону, а не собраны вручную из разных версий.\n\n"
+    )
     agent += agent_measurements + "\n" + section(project / "docs/spec.md")
     agent += "\n" + section(project / "docs/harness.md")
     agent += "\n" + section(project / "docs/comparisons.md")

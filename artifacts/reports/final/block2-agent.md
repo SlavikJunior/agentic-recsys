@@ -37,6 +37,15 @@
 
 Исходники runtime и observability не публикуются отдельными репозиториями: они входят в пакет `artifacts/delivery/final-v0.2.3/` архивами `block2-runtime-source.tar.gz` и `block2-observability-source.tar.gz`; evidence — `block2-evidence.tar.gz`, контрольные суммы — `SHA256SUMS`.
 
+
+# Ход решения
+
+Работа шла от проверяемого контракта к измерениям, а не от текста отчёта. Сначала зафиксированы вход и результат аудита (`AuditTask`, источники, критерии, бюджеты) и запрет неизвестных полей; это позволило отделить корректный ответ от правдоподобного. Затем на одном fixture-наборе прогнаны три локальные GGUF-модели: 13 типизированных решений, schema probes и четыре agent-run (accept, reject, resume, domain), включая намеренное расхождение exact-value.
+
+После измерений собран LangGraph-граф с gate, двумя независимыми аналитиками, synthesis, cross-family judge и детерминированным verifier; checkpoint проверяет fingerprint задачи и допускает resume. Параллельно coding harness получил контракт шага, DAG, allowlist инструментов и write scopes, а его accept/reject/smoke-прогоны выполнены в QEMU. Наблюдаемость подтверждена восемью снимками Prometheus, Grafana, Alertmanager и структурных логов.
+
+Отчёт собран командой `auditor build-reports` из этих артефактов, а `--final` дополнительно проверил evidence-index: 25 критериев, пути и SHA256. Поэтому числа, диаграммы и скрины в отчёте относятся к одному и тому же прогону, а не собраны вручную из разных версий.
+
 # Реальные модельные измерения
 
 | Модель | Cases | Accuracy | p50, s | p95, s | Schema/error |
