@@ -1,0 +1,238 @@
+{
+  "version": 1,
+  "verification_source": "artifacts/acceptance/evidence-index-v023.json",
+  "note": "This is the stable requirement matrix used for draft reports. Field 'verification' describes the acceptance gate, not the current status; independently verified statuses and hashed evidence live in verification_source.",
+  "statuses": [
+    "implemented",
+    "verified",
+    "pending"
+  ],
+  "criteria": [
+    {
+      "id": "A01",
+      "requirement": "Единый автономный multi-agent flow",
+      "status": "implemented",
+      "evidence_paths": [
+        "src/experiment_auditor/workflow.py"
+      ],
+      "verification": "Pending independent end-to-end evidence audit; path presence alone is insufficient"
+    },
+    {
+      "id": "A02",
+      "requirement": "ТЗ, вход/выход/AC/budgets/границы",
+      "status": "implemented",
+      "evidence_paths": [
+        "docs/spec.md"
+      ],
+      "verification": "Pending independent end-to-end evidence audit; path presence alone is insufficient"
+    },
+    {
+      "id": "A03",
+      "requirement": "Три реальные LLM и одинаковый frozen eval",
+      "status": "implemented",
+      "evidence_paths": [
+        "evals/model-selection.jsonl"
+      ],
+      "verification": "Pending independent end-to-end evidence audit; path presence alone is insufficient"
+    },
+    {
+      "id": "A04",
+      "requirement": "Inference engine выбор и фактический запуск",
+      "status": "implemented",
+      "evidence_paths": [
+        "docs/comparisons.md"
+      ],
+      "verification": "Pending independent end-to-end evidence audit; path presence alone is insufficient"
+    },
+    {
+      "id": "A05",
+      "requirement": "Роутинг моделей и измерение эффективности",
+      "status": "implemented",
+      "evidence_paths": [
+        "src/experiment_auditor/workflow.py"
+      ],
+      "verification": "Pending independent end-to-end evidence audit; path presence alone is insufficient"
+    },
+    {
+      "id": "A06",
+      "requirement": "Jev-like typed model decision gate",
+      "status": "implemented",
+      "evidence_paths": [
+        "src/experiment_auditor/contracts.py"
+      ],
+      "verification": "Pending independent end-to-end evidence audit; path presence alone is insufficient"
+    },
+    {
+      "id": "A07",
+      "requirement": "Framework и сравнение альтернатив",
+      "status": "implemented",
+      "evidence_paths": [
+        "docs/comparisons.md"
+      ],
+      "verification": "Pending independent end-to-end evidence audit; path presence alone is insufficient"
+    },
+    {
+      "id": "A08",
+      "requirement": "Изоляция VM и отрицательные тесты",
+      "status": "implemented",
+      "evidence_paths": [
+        "docs/spec.md"
+      ],
+      "verification": "Pending independent end-to-end evidence audit; path presence alone is insufficient"
+    },
+    {
+      "id": "A09",
+      "requirement": "Семь C4 видов и несколько sequence",
+      "status": "implemented",
+      "evidence_paths": [
+        "docs/diagrams/c4-context.svg"
+      ],
+      "verification": "Pending independent end-to-end evidence audit; path presence alone is insufficient"
+    },
+    {
+      "id": "A10",
+      "requirement": "Другой family judge и deterministic verifier",
+      "status": "implemented",
+      "evidence_paths": [
+        "src/experiment_auditor/verifier.py"
+      ],
+      "verification": "Pending independent end-to-end evidence audit; path presence alone is insufficient"
+    },
+    {
+      "id": "A11",
+      "requirement": "Загружаемые prompts, skills и semantic MD",
+      "status": "implemented",
+      "evidence_paths": [
+        "knowledge/SOUL.md"
+      ],
+      "verification": "Pending independent end-to-end evidence audit; path presence alone is insufficient"
+    },
+    {
+      "id": "A12",
+      "requirement": "Allowlisted tools и реальный tool audit",
+      "status": "implemented",
+      "evidence_paths": [
+        "src/experiment_auditor/tools.py"
+      ],
+      "verification": "Pending independent end-to-end evidence audit; path presence alone is insufficient"
+    },
+    {
+      "id": "A13",
+      "requirement": "Три памяти, актуальность, сравнения всех альтернатив",
+      "status": "implemented",
+      "evidence_paths": [
+        "src/experiment_auditor/memory.py"
+      ],
+      "verification": "Pending independent end-to-end evidence audit; path presence alone is insufficient"
+    },
+    {
+      "id": "A14",
+      "requirement": "Product/LLM/agent/infra evals и continuous monitoring",
+      "status": "implemented",
+      "evidence_paths": [
+        "docs/spec.md"
+      ],
+      "verification": "Pending independent end-to-end evidence audit; path presence alone is insufficient"
+    },
+    {
+      "id": "A15",
+      "requirement": "Метрики/логи/трейсы/trajectory/alert",
+      "status": "implemented",
+      "evidence_paths": [
+        "src/experiment_auditor/telemetry.py"
+      ],
+      "verification": "Pending independent end-to-end evidence audit; path presence alone is insufficient"
+    },
+    {
+      "id": "A16",
+      "requirement": "Реальные demo и заполненные screenshots",
+      "status": "implemented",
+      "evidence_paths": [
+        "README.md"
+      ],
+      "verification": "Pending independent end-to-end evidence audit; path presence alone is insufficient"
+    },
+    {
+      "id": "A17",
+      "requirement": "PDF/исследование каждого пункта/вопросы защиты",
+      "status": "implemented",
+      "evidence_paths": [
+        "docs/defense.md"
+      ],
+      "verification": "Pending independent end-to-end evidence audit; path presence alone is insufficient"
+    },
+    {
+      "id": "R01",
+      "requirement": "Классические модели и минимум две эвристики",
+      "status": "implemented",
+      "evidence_paths": [
+        "../recsys-ecommerce/src/recsys/models/heuristics.py"
+      ],
+      "verification": "Pending independent end-to-end evidence audit; path presence alone is insufficient"
+    },
+    {
+      "id": "R02",
+      "requirement": "31 научная статья first publication >=2025",
+      "status": "implemented",
+      "evidence_paths": [
+        "../swarm-report/block2-papers-2026-11-26.json"
+      ],
+      "verification": "Pending independent end-to-end evidence audit; path presence alone is insufficient"
+    },
+    {
+      "id": "R03",
+      "requirement": "Современный production метод OneTrans ByteDance",
+      "status": "implemented",
+      "evidence_paths": [
+        "../swarm-report/block2-fidelity-2026-11-26.md"
+      ],
+      "verification": "Pending independent end-to-end evidence audit; path presence alone is insufficient"
+    },
+    {
+      "id": "R04",
+      "requirement": "Полная fidelity, train/checkpoint/eval/service",
+      "status": "implemented",
+      "evidence_paths": [
+        "../recsys-ecommerce/artifacts/block2/run-20261126/manifest.json"
+      ],
+      "verification": "Pending independent end-to-end evidence audit; path presence alone is insufficient"
+    },
+    {
+      "id": "R05",
+      "requirement": "Ограничения подходов, решения, побочные эффекты",
+      "status": "implemented",
+      "evidence_paths": [
+        "docs/recsys-discussion.md"
+      ],
+      "verification": "Pending independent end-to-end evidence audit; path presence alone is insufficient"
+    },
+    {
+      "id": "R06",
+      "requirement": "Production риски, latency/cache/cold start",
+      "status": "implemented",
+      "evidence_paths": [
+        "docs/recsys-discussion.md"
+      ],
+      "verification": "Pending independent end-to-end evidence audit; path presence alone is insufficient"
+    },
+    {
+      "id": "R07",
+      "requirement": "ML/business monitoring и измерения",
+      "status": "implemented",
+      "evidence_paths": [
+        "docs/recsys-discussion.md"
+      ],
+      "verification": "Pending independent end-to-end evidence audit; path presence alone is insufficient"
+    },
+    {
+      "id": "R08",
+      "requirement": "Самодостаточный PDF, repo/source, screenshots",
+      "status": "implemented",
+      "evidence_paths": [
+        "README.md"
+      ],
+      "verification": "Pending independent end-to-end evidence audit; path presence alone is insufficient"
+    }
+  ],
+  "final_rule": "All 25 criteria must be independently verified with hashed evidence; drafts do not prove completion"
+}

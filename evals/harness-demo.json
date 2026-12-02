@@ -1,0 +1,61 @@
+{
+  "task_id": "harness-demo-accept-v5",
+  "goal": "Implement the dependency-free greeting helper defined in the supplied fixture README.",
+  "inputs": [
+    "README.md",
+    "src/greeting.py",
+    "tests/test_greeting.py"
+  ],
+  "constraints": [
+    "Use only the Python standard library.",
+    "Do not access the network.",
+    "Implementers may write only inside their declared scopes."
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "description": "The greeting unit tests pass for trimmed and empty names.",
+      "verification_step": "verify"
+    }
+  ],
+  "steps": [
+    {
+      "id": "research",
+      "role": "researcher",
+      "objective": "Read the supplied task and API files; record the required behavior with file citations.",
+      "allowed_tools": ["read_file", "search"],
+      "command_ids": ["research_small"]
+    },
+    {
+      "id": "implement-function",
+      "role": "implementer",
+      "objective": "Implement greet(name) with whitespace trimming and the guest fallback.",
+      "depends_on": ["research"],
+      "allowed_tools": ["read_file", "apply_patch"],
+      "write_paths": ["src/greeting.py"],
+      "command_ids": ["implement_strong"],
+      "max_retries": 1,
+      "repair_on_verifier_failure": true
+    },
+    {
+      "id": "implement-tests",
+      "role": "implementer",
+      "objective": "Write unit tests for the public greeting behavior, including whitespace and empty input.",
+      "depends_on": ["research"],
+      "allowed_tools": ["read_file", "apply_patch"],
+      "write_paths": ["tests/test_greeting.py"],
+      "command_ids": ["implement_strong"],
+      "max_retries": 1
+    },
+    {
+      "id": "verify",
+      "role": "verifier",
+      "objective": "Run the task's unittest suite independently after both patches are assembled.",
+      "depends_on": ["implement-function", "implement-tests"],
+      "allowed_tools": ["run_tests"],
+      "command_ids": ["unit_tests"]
+    }
+  ],
+  "max_wall_time_seconds": 1200,
+  "max_agents": 2
+}

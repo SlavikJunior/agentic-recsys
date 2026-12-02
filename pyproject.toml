@@ -1,0 +1,47 @@
+[project]
+name = "experiment-auditor"
+version = "0.2.3"
+description = "Evidence-linked multi-agent auditor for recommendation experiments"
+requires-python = ">=3.12"
+dependencies = [
+  "langgraph>=1.0,<2",
+  "langgraph-checkpoint-sqlite>=3,<4",
+  "pydantic>=2.10,<3",
+  "prometheus-client>=0.21,<1",
+  "opentelemetry-sdk>=1.30,<2",
+  "opentelemetry-exporter-otlp-proto-http>=1.30,<2",
+]
+
+[project.scripts]
+auditor = "experiment_auditor.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.3", "ruff>=0.9", "mypy>=1.14"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/experiment_auditor"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"prompts" = "experiment_auditor/resources/prompts"
+"skills" = "experiment_auditor/resources/skills"
+"knowledge" = "experiment_auditor/resources/knowledge"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "C4", "PTH"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src"]

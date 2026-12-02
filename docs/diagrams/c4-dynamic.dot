@@ -1,0 +1,25 @@
+digraph G { rankdir=LR; label="C4 Dynamic view: one audit"; graph [fontname="Arial", fontsize=16, bgcolor="white", pad=0.2];
+node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11, margin=0.15, color="#32639b", fillcolor="#438dd5", fontcolor="white"];
+edge [fontname="Arial", fontsize=9, color="#58677a", arrowsize=0.7];
+
+node [fillcolor="#85bbf0", fontcolor="black"];
+gate [label="Decision gate\n[Component]"];
+research [label="Research + tools\n[Component]"];
+metrics [label="Metric analyst\n[Component]"];
+risks [label="Risk analyst\n[Component]"];
+synth [label="Synthesizer\n[Component]"];
+judge [label="Cross-family judge\n[Component]"];
+verify [label="Deterministic verifier\n[Component]"];
+terminal [label="Terminal + stores\n[Component]"];
+gate -> research [label="1a: proceed allowed"];
+gate -> terminal [label="1b: reject / ask user", style=dashed];
+research -> metrics [label="2a: same evidence snapshot"];
+research -> risks [label="2b: independent evidence analysis"];
+metrics -> synth [label="3a: findings"];
+risks -> synth [label="3b: risks; join waits for both"];
+synth -> judge [label="4: report + sources"];
+judge -> verify [label="5: judgment; never overrides checks"];
+verify -> synth [label="6a: one bounded repair", style=dashed];
+verify -> terminal [label="6b: ACCEPTED / REJECTED"];
+
+}

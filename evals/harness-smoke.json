@@ -1,0 +1,24 @@
+{
+  "task_id": "harness-guest-smoke-v7",
+  "goal": "Verify the QEMU task account boundaries and execute verifier commands.",
+  "inputs": ["README.md", "tests"],
+  "constraints": ["Use the backend command allowlist.", "Do not access the network."],
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "description": "The task account cannot read auditor data or runtime files, and the supplied unit test passes.",
+      "verification_step": "verify"
+    }
+  ],
+  "steps": [
+    {
+      "id": "verify",
+      "role": "verifier",
+      "objective": "Run the supplied unittest test in the guest VM.",
+      "allowed_tools": ["run_tests"],
+      "command_ids": ["verify_task_sandbox", "unit_tests"]
+    }
+  ],
+  "max_wall_time_seconds": 180,
+  "max_agents": 1
+}

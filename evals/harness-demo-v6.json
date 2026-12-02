@@ -1,0 +1,59 @@
+{
+  "task_id": "harness-demo-accept-v12",
+  "goal": "Implement two independent greeting components from the supplied fixture README.",
+  "inputs": ["README.md", "src/greeting.py", "src/name_rules.py", "tests/test_greeting.py"],
+  "protected_inputs": ["tests/test_greeting.py"],
+  "constraints": [
+    "Use only the Python standard library.",
+    "Do not access the network.",
+    "The supplied acceptance tests are immutable."
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "description": "Both supplied unit tests pass for normalization and greeting behavior.",
+      "verification_step": "verify"
+    }
+  ],
+  "steps": [
+    {
+      "id": "research",
+      "role": "researcher",
+      "objective": "Read the supplied README, sources and tests; record concrete requirements with file citations.",
+      "allowed_tools": ["read_file", "search"],
+      "command_ids": ["research_small"]
+    },
+    {
+      "id": "implement-normalization",
+      "role": "implementer",
+      "objective": "Implement normalize_name in src/name_rules.py, including whitespace trimming and guest fallback.",
+      "depends_on": ["research"],
+      "allowed_tools": ["read_file", "apply_patch"],
+      "write_paths": ["src/name_rules.py"],
+      "command_ids": ["implement_strong"],
+      "max_retries": 1,
+      "repair_on_verifier_failure": true
+    },
+    {
+      "id": "implement-greeting",
+      "role": "implementer",
+      "objective": "Replace greet's body with a formatted return value: call normalize_name(name) and return Hello, {normalized}! with an exclamation mark.",
+      "depends_on": ["research"],
+      "allowed_tools": ["read_file", "apply_patch"],
+      "write_paths": ["src/greeting.py"],
+      "command_ids": ["implement_strong"],
+      "max_retries": 1,
+      "repair_on_verifier_failure": true
+    },
+    {
+      "id": "verify",
+      "role": "verifier",
+      "objective": "Run the immutable unit tests after both source patches are assembled.",
+      "depends_on": ["implement-normalization", "implement-greeting"],
+      "allowed_tools": ["run_tests"],
+      "command_ids": ["unit_tests"]
+    }
+  ],
+  "max_wall_time_seconds": 1200,
+  "max_agents": 2
+}

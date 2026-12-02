@@ -1,0 +1,35 @@
+digraph G { rankdir=LR; label="C4 Deployment: task-local restricted runtime (see captured evidence)"; graph [fontname="Arial", fontsize=16, bgcolor="white", pad=0.2];
+node [shape=box, style="rounded,filled", fontname="Arial", fontsize=10, margin=0.13, color="#32639b", fillcolor="#438dd5", fontcolor="white"];
+edge [fontname="Arial", fontsize=9, color="#58677a", arrowsize=0.7];
+subgraph cluster_host { label="Apple M4 Pro / macOS [Deployment Node]"; style=dashed;
+models [label="llama.cpp router :1235\nSmall + strong / Metal\n[Container instances]"];
+judge [label="llama.cpp judge :1237\nDifferent-family SmolLM / Metal\n[Container instance]"];
+gateway [label="Allowlist gateway :1236\nModel routes + /v1/traces only\n[Container instance: Python]"];
+subgraph cluster_vm { label="QEMU HVF / Ubuntu ARM64 [Deployment Node; separate kernel]\nrestrict=on; no host filesystem sharing"; style=dashed;
+audit [label="Auditor UID1001\n[Container instance: LangGraph]"];
+corpus [label="Root-owned corpus [Volume]\nRead-only bind mount"];
+store [label="Checkpoints/artifacts [Volume]\nScoped writable storage"];
+audit -> corpus [label="SHA-pinned reads"];
+audit -> store [label="SQLite / JSON writes"];
+}
+subgraph cluster_obs { label="Task-local observability [Deployment Node: host native processes]"; style=dashed;
+tempo [label="Tempo :3205\nOTLP HTTP :4325\n[Container instance]"];
+prom [label="Prometheus :9095\n[Container instance]"];
+grafana [label="Grafana :3005\n[Container instance]"];
+exporter [label="Event exporter / views :8015\n[Container instance]"];
+alerts [label="Alertmanager :9097\n[Container instance]"];
+}
+recsys [label="OneTrans HTTP :8002\nPinned checkpoint\n[Container instance]"];
+}
+audit -> gateway [label="guest10.0.2.100:1235\nQEMU guestfwd -> host1236 [HTTP]"];
+gateway -> models [label="Allowlisted model requests [HTTP]"];
+gateway -> judge [label="Judge model requests [HTTP]"];
+gateway -> tempo [label="/v1/traces [OTLP HTTP4325]"];
+store -> exporter [label="Imported actual events [JSONL]"];
+prom -> exporter [label="Scrape /metrics [HTTP]"];
+prom -> recsys [label="Scrape /metrics [HTTP]"];
+prom -> alerts [label="Rule evaluations [HTTP]"];
+alerts -> exporter [label="Alert webhook [HTTP]"];
+grafana -> prom [label="Metrics queries [HTTP]"];
+grafana -> tempo [label="Trace queries [HTTP]"];
+}

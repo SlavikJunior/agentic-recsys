@@ -1,0 +1,72 @@
+{
+  "task_id": "harness-demo-accept-v15",
+  "goal": "Implement the greeting library and its CLI from the supplied acceptance specification.",
+  "inputs": ["README.md", "src/greeting.py", "src/name_rules.py", "tests"],
+  "protected_inputs": ["tests"],
+  "constraints": [
+    "Use only the Python standard library.",
+    "Do not access the network.",
+    "Do not modify the supplied acceptance tests."
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-unit",
+      "description": "Name normalization unit suite passes.",
+      "verification_step": "verify",
+      "verification_command_id": "unit_tests"
+    },
+    {
+      "id": "AC-integration",
+      "description": "Greeting and normalization integration suite passes.",
+      "verification_step": "verify",
+      "verification_command_id": "integration_tests"
+    },
+    {
+      "id": "AC-e2e",
+      "description": "The greeting CLI E2E suite passes for named and guest users.",
+      "verification_step": "verify",
+      "verification_command_id": "e2e_tests"
+    }
+  ],
+  "steps": [
+    {
+      "id": "research",
+      "role": "researcher",
+      "objective": "Read the supplied README, sources and tests; record requirements and evidence paths.",
+      "allowed_tools": ["read_file", "search"],
+      "command_ids": ["research_small"]
+    },
+    {
+      "id": "implement-normalization",
+      "role": "implementer",
+      "objective": "Implement normalize_name in src/name_rules.py exactly as specified in README.",
+      "depends_on": ["research"],
+      "allowed_tools": ["read_file", "apply_patch"],
+      "write_paths": ["src/name_rules.py"],
+      "command_ids": ["implement_strong"],
+      "max_retries": 1,
+      "repair_on_verifier_failure": true
+    },
+    {
+      "id": "implement-greeting",
+      "role": "implementer",
+      "objective": "Implement greet in src/greeting.py and add a __main__ CLI. The CLI reads the first argument or empty string, then prints greet(value).",
+      "depends_on": ["research"],
+      "allowed_tools": ["read_file", "apply_patch"],
+      "write_paths": ["src/greeting.py"],
+      "command_ids": ["implement_strong"],
+      "max_retries": 1,
+      "repair_on_verifier_failure": true
+    },
+    {
+      "id": "verify",
+      "role": "verifier",
+      "objective": "Run the immutable unit, integration and CLI E2E suites after both source patches are assembled.",
+      "depends_on": ["implement-normalization", "implement-greeting"],
+      "allowed_tools": ["run_tests"],
+      "command_ids": ["unit_tests", "integration_tests", "e2e_tests"]
+    }
+  ],
+  "max_wall_time_seconds": 1200,
+  "max_agents": 2
+}

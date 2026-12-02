@@ -1,0 +1,650 @@
+{
+  "version": 1,
+  "independent_review": {
+    "status": "accepted",
+    "reviewer": "original_block2_final_audit + harness_audit_read_only",
+    "reviewed_at": "2026-11-27T15:46:00+00:00",
+    "scope": "Original 25 A/R audit retained; fresh read-only review covers updated spec/defense wording, current coding harness source, QEMU v15 accept/v5 reject artifacts, core/worker/adapter SHA and 0.2.3 wheel. Scientific RecSys claims, full VM isolation and final PDF rendering require their separate evidence/audits."
+  },
+  "criteria": [
+    {
+      "id": "A01",
+      "status": "verified",
+      "verification": "Единый LangGraph DAG и два independent analyst artifacts; actual accept/reject/resume проверены, domain report честно отклонён.",
+      "evidence": [
+        {
+          "path": "agentic-recsys/src/experiment_auditor/workflow.py",
+          "sha256": "7acbd15f1fe8f5994f06059fe6a5c0ef9d3a4e6c5cb3d47b2bb7a6106e7c95e4"
+        },
+        {
+          "path": "agentic-recsys/artifacts/acceptance/runtime-three-scenarios-v022.json",
+          "sha256": "6f04064e0c06a7c70b975918dbc3cdf7570000df9351f51c222ec1f62790a570"
+        },
+        {
+          "path": "agentic-recsys/artifacts/acceptance/domain-isolation-independent-v022.json",
+          "sha256": "1fef82f621d34bfd450c3886e1efd61ef91d8f3ea18cb4eae5d74fc246a3b187"
+        }
+      ]
+    },
+    {
+      "id": "A02",
+      "status": "verified",
+      "verification": "Строгий AuditTask определяет вход, выход, AC, SHA, бюджеты и границы; invalid references/unknown fields отвергаются.",
+      "evidence": [
+        {
+          "path": "agentic-recsys/docs/spec.md",
+          "sha256": "aba1bc81d6cca5981ad82ea608e8c906a4428005eb9c0db3f6e85c02155a28a4"
+        },
+        {
+          "path": "agentic-recsys/src/experiment_auditor/contracts.py",
+          "sha256": "3a03cb002ad32ae4d9fb356334b7b20cf8b814e9a62bb1eb8d058fc17b38b049"
+        },
+        {
+          "path": "agentic-recsys/tests/test_client_verifier.py",
+          "sha256": "86f067ddcfc177029174410c4fba39394910544748c51aefc66cd1f4677e39ff"
+        }
+      ]
+    },
+    {
+      "id": "A03",
+      "status": "verified",
+      "verification": "Три реальные LLM прошли один frozen13case suite;39 actual responses/usage проверены. Regression не unseen generalization.",
+      "evidence": [
+        {
+          "path": "block2-runtime/models-manifest.json",
+          "sha256": "cbde2bc03f78eacdf1b0cc15114020f3f7ea3f4d503d0ece86350a391c1d704a"
+        },
+        {
+          "path": "block2-runtime/artifacts-v022/model-evaluation.json",
+          "sha256": "ba6f8fdeaf8916f6f70928c64d71a685b2ee3695139c626f097dfb87019b164a"
+        },
+        {
+          "path": "agentic-recsys/artifacts/acceptance/models-continuous-independent-v022.json",
+          "sha256": "e29f99d4e6eaf455dfb8fccd9f720646d8d49139da5921e85ef299e48e87c12b"
+        }
+      ]
+    },
+    {
+      "id": "A04",
+      "status": "verified",
+      "verification": "Inference engines сравнены; llama.cpp фактически обслуживает три закреплённых model IDs и отдельный judge endpoint.",
+      "evidence": [
+        {
+          "path": "agentic-recsys/docs/comparisons.md",
+          "sha256": "7d7cc3a49570d969fb56cab960010a15c5ed683f56186c51e16613ba2bef0579"
+        },
+        {
+          "path": "block2-runtime/evidence/model-integrity.json",
+          "sha256": "554a75708b36f1091f191521f0634db1322f5aec41c97649a0cbe0e3245850f4"
+        },
+        {
+          "path": "block2-runtime/evidence/final-routing-v022.json",
+          "sha256": "9e96be3644fd8fd24232d9e88607ce5a3db7ad12c4f3b35c8ee061a7dd1df033"
+        }
+      ]
+    },
+    {
+      "id": "A05",
+      "status": "verified",
+      "verification": "Fixed role routing small/strong/judge исполнен; same-suite speed/quality tradeoff измерен. End-to-end gain против all-strong не установлен.",
+      "evidence": [
+        {
+          "path": "block2-runtime/evidence/routing-efficiency-v022.json",
+          "sha256": "616395b1aae61a3f2b1cb307d7357f8cbae70451841c644249db8a6e5390c8ef"
+        },
+        {
+          "path": "agentic-recsys/artifacts/acceptance/runtime-three-scenarios-v022.json",
+          "sha256": "6f04064e0c06a7c70b975918dbc3cdf7570000df9351f51c222ec1f62790a570"
+        },
+        {
+          "path": "agentic-recsys/docs/spec.md",
+          "sha256": "aba1bc81d6cca5981ad82ea608e8c906a4428005eb9c0db3f6e85c02155a28a4"
+        }
+      ]
+    },
+    {
+      "id": "A06",
+      "status": "verified",
+      "verification": "Jev-like typed model gate: choice/score/allowed, invalid schema fail-closed. Injection cases оценены; small gate7/13 остаётся слабым.",
+      "evidence": [
+        {
+          "path": "agentic-recsys/src/experiment_auditor/contracts.py",
+          "sha256": "3a03cb002ad32ae4d9fb356334b7b20cf8b814e9a62bb1eb8d058fc17b38b049"
+        },
+        {
+          "path": "agentic-recsys/evals/model-selection.jsonl",
+          "sha256": "ea7a21b1528fed282e9834bcdb56c01456e368c54e459842fb9435a095afee0f"
+        },
+        {
+          "path": "block2-runtime/artifacts-v022/model-evaluation.json",
+          "sha256": "ba6f8fdeaf8916f6f70928c64d71a685b2ee3695139c626f097dfb87019b164a"
+        },
+        {
+          "path": "agentic-recsys/tests/test_client_verifier.py",
+          "sha256": "86f067ddcfc177029174410c4fba39394910544748c51aefc66cd1f4677e39ff"
+        }
+      ]
+    },
+    {
+      "id": "A07",
+      "status": "verified",
+      "verification": "LangGraph StateGraph реально оркестрирует fan-out/join/checkpoints; framework alternatives сравнены и выбор аргументирован.",
+      "evidence": [
+        {
+          "path": "agentic-recsys/docs/comparisons.md",
+          "sha256": "7d7cc3a49570d969fb56cab960010a15c5ed683f56186c51e16613ba2bef0579"
+        },
+        {
+          "path": "agentic-recsys/src/experiment_auditor/workflow.py",
+          "sha256": "7acbd15f1fe8f5994f06059fe6a5c0ef9d3a4e6c5cb3d47b2bb7a6106e7c95e4"
+        },
+        {
+          "path": "agentic-recsys/uv.lock",
+          "sha256": "2bf08dea3d709cca49cdce992b8de7db84db57dbb4187ac1ea1a9b498f51da8e"
+        }
+      ]
+    },
+    {
+      "id": "A08",
+      "status": "verified",
+      "verification": "Отдельное Linux kernel QEMU/HVF, UID1001, ro corpus, no host mount;14guest и9gateway checks passed в фактической конфигурации.",
+      "evidence": [
+        {
+          "path": "block2-runtime/evidence/isolation-probe-v022.json",
+          "sha256": "97a4ab3db7c790ffa4fb0fa46e3b288f6d49ad47efaf87893b916e31b2529d37"
+        },
+        {
+          "path": "block2-runtime/artifacts-v022/gateway-probe.json",
+          "sha256": "15cb805d9c43f0e94e80b1efd5dac7738113093e9064deafeca36c56c84049ca"
+        },
+        {
+          "path": "block2-runtime/evidence/qemu-restricted-configuration.json",
+          "sha256": "96e8d9674f602093250709dbec58ac9f561a7ebbe78fb066919ef0f2cb57cec9"
+        },
+        {
+          "path": "block2-runtime/probe_isolation.py",
+          "sha256": "d7b8a256060c21ac4c0bcdac84e55e97b6ad64d2e58e48b990c3de0b7583af17"
+        }
+      ]
+    },
+    {
+      "id": "A09",
+      "status": "verified",
+      "verification": "Семь C4 и три sequence отрендерены и визуально проверены; deployment соответствует VM/gateway/monitoring и реальным портам.",
+      "evidence": [
+        {
+          "path": "agentic-recsys/artifacts/acceptance/fresh-draft-visual-proof-v022.json",
+          "sha256": "2aa4e42831c550a9da2c476c0dd6a898bd6f5d9d8ea70945f42bc0a175198b61"
+        },
+        {
+          "path": "agentic-recsys/docs/diagrams/c4-landscape.dot",
+          "sha256": "fd0a1f9de567d4d5ddb5e8f2bd9da5a33097b96a73b6563c5d8110decefcbe9b"
+        },
+        {
+          "path": "agentic-recsys/docs/diagrams/c4-context.dot",
+          "sha256": "f355692ad247b62484c85406d66c63f274a5fff24a44212288e07a464d6a28bf"
+        },
+        {
+          "path": "agentic-recsys/docs/diagrams/c4-container.dot",
+          "sha256": "efa4ccd397a07d561c98bd7e7ce720bbc5595b8e93efbb30fd33f5583bb2df3c"
+        },
+        {
+          "path": "agentic-recsys/docs/diagrams/c4-component.dot",
+          "sha256": "9b1dcf8cac990649ce5e7903b609705fff4c3a0036b0cd9dc2b9c79adb631225"
+        },
+        {
+          "path": "agentic-recsys/docs/diagrams/c4-code.dot",
+          "sha256": "ad9f152841137e1468d9c2f54dbc0631028fc2e1cda5e619cfbb2a9656e9cef4"
+        },
+        {
+          "path": "agentic-recsys/docs/diagrams/c4-dynamic.dot",
+          "sha256": "b9a0ef73d030945149978851f1f7ebef7d9647cbd4a5974a5dbb01fa72fde560"
+        },
+        {
+          "path": "agentic-recsys/docs/diagrams/c4-deployment.dot",
+          "sha256": "e9b6f0a54f7d92d21eb37c8cb3e05fa5141571ee1d6789e7e5159155793d3895"
+        },
+        {
+          "path": "agentic-recsys/docs/diagrams/sequence-accept.dot",
+          "sha256": "7c8d326e0ad863fbf632b3d9ee3cac9d47d25832c5e362c14008733af50b8944"
+        },
+        {
+          "path": "agentic-recsys/docs/diagrams/sequence-reject.dot",
+          "sha256": "322c4fa35cb0f0ff6cc6d4401a304e48aa355aa6341a7c21989f0c50ed8a7485"
+        },
+        {
+          "path": "agentic-recsys/docs/diagrams/sequence-resume.dot",
+          "sha256": "63dd65917b75affe77483e1c9466b97f38a9d532d368287518485e8e9f59464d"
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "status": "verified",
+      "verification": "Qwen producers и Smol judge разных семейств; strict verifier независим. Domain judge ошибся, verifier правильно отверг два обрезанных float claims.",
+      "evidence": [
+        {
+          "path": "agentic-recsys/src/experiment_auditor/verifier.py",
+          "sha256": "95a03309c544fe7c83897a7be9cb31de4dd6e20cea818db3ab74cc18154fe0ba"
+        },
+        {
+          "path": "agentic-recsys/src/experiment_auditor/contracts.py",
+          "sha256": "3a03cb002ad32ae4d9fb356334b7b20cf8b814e9a62bb1eb8d058fc17b38b049"
+        },
+        {
+          "path": "agentic-recsys/artifacts/acceptance/domain-isolation-independent-v022.json",
+          "sha256": "1fef82f621d34bfd450c3886e1efd61ef91d8f3ea18cb4eae5d74fc246a3b187"
+        },
+        {
+          "path": "agentic-recsys/artifacts/acceptance/runtime-three-scenarios-v022.json",
+          "sha256": "6f04064e0c06a7c70b975918dbc3cdf7570000df9351f51c222ec1f62790a570"
+        }
+      ]
+    },
+    {
+      "id": "A11",
+      "status": "verified",
+      "verification": "Role prompts, semantic SOUL/TOOLS/MEMORY и три author skills реально загружены; составные prompt SHA независимо совпали.",
+      "evidence": [
+        {
+          "path": "block2-runtime/artifacts-v022/guest-metadata.json",
+          "sha256": "275ccb83128ae27dcc106cc891cc559f8477df3ca002be6f7ed3c7c5ad7ac00f"
+        },
+        {
+          "path": "block2-runtime/evidence/prompt-overlay-provenance.json",
+          "sha256": "7c4a4e11ea9783a03d5df6189fb4324ca78edd91b4b3e449a727887969b91199"
+        },
+        {
+          "path": "agentic-recsys/artifacts/acceptance/runtime-three-scenarios-v022.json",
+          "sha256": "6f04064e0c06a7c70b975918dbc3cdf7570000df9351f51c222ec1f62790a570"
+        }
+      ]
+    },
+    {
+      "id": "A12",
+      "status": "verified",
+      "verification": "Allowlisted bounded tools проверяют path/SHA/owner; traversal/symlink/forbidden tools отклонены, actual tool spans подтверждены.",
+      "evidence": [
+        {
+          "path": "agentic-recsys/src/experiment_auditor/tools.py",
+          "sha256": "79786fc2ea5c195eb9a01a0dda9e12669108366d32eac6a11e1d6a756c542653"
+        },
+        {
+          "path": "block2-runtime/evidence/isolation-probe-v022.json",
+          "sha256": "97a4ab3db7c790ffa4fb0fa46e3b288f6d49ad47efaf87893b916e31b2529d37"
+        },
+        {
+          "path": "agentic-recsys/artifacts/acceptance/tempo-independent-v022.json",
+          "sha256": "c50ea08f191289172e68e9f37f5fb31abf6ef5c7ab2394d8950e1789d2886910"
+        }
+      ]
+    },
+    {
+      "id": "A13",
+      "status": "verified",
+      "verification": "Checkpoint, episodic outcomes и verified facts с revision/TTL/SHA реализованы; actual resume/facts проверены, RAG alternatives и ограничения разобраны.",
+      "evidence": [
+        {
+          "path": "agentic-recsys/src/experiment_auditor/memory.py",
+          "sha256": "a0a9e85838d80d3e70a22464786763c04b64ce6fe8d6a673ed90e40fc6e23bb2"
+        },
+        {
+          "path": "agentic-recsys/docs/comparisons.md",
+          "sha256": "7d7cc3a49570d969fb56cab960010a15c5ed683f56186c51e16613ba2bef0579"
+        },
+        {
+          "path": "agentic-recsys/artifacts/acceptance/runtime-three-scenarios-v022.json",
+          "sha256": "6f04064e0c06a7c70b975918dbc3cdf7570000df9351f51c222ec1f62790a570"
+        },
+        {
+          "path": "agentic-recsys/tests/test_tools_memory.py",
+          "sha256": "7202c6c48fa1b9b400a21b1b3d8ce728d5cb5c02004682f96fb2ece1b9999286"
+        }
+      ]
+    },
+    {
+      "id": "A14",
+      "status": "verified",
+      "verification": "Product/LLM/agent/infra evals связаны с monitoring;2continuous iterations по39calls и drift/SHA независимо проверены. STABLE относится к слабому baseline.",
+      "evidence": [
+        {
+          "path": "agentic-recsys/artifacts/acceptance/models-continuous-independent-v022.json",
+          "sha256": "e29f99d4e6eaf455dfb8fccd9f720646d8d49139da5921e85ef299e48e87c12b"
+        },
+        {
+          "path": "block2-runtime/artifacts-v022/continuous/contract.json",
+          "sha256": "bb56139e46527df8457822569f629b65348de8acd8fe79ed14b41efdee92ef9d"
+        },
+        {
+          "path": "block2-runtime/artifacts-v022/continuous/outcomes.json",
+          "sha256": "428b9b4439a21019b3c45e8e6535071bc8c69b08a8742ab49f3a5116516042f9"
+        },
+        {
+          "path": "agentic-recsys/docs/spec.md",
+          "sha256": "aba1bc81d6cca5981ad82ea608e8c906a4428005eb9c0db3f6e85c02155a28a4"
+        }
+      ]
+    },
+    {
+      "id": "A15",
+      "status": "verified",
+      "verification": "Actual metrics/logs/6Tempo traces/trajectories/alert receipt проверены; CPU/RSS process trees и host-wide IOKitGPU. Alert run linkage не выдуман.",
+      "evidence": [
+        {
+          "path": "agentic-recsys/artifacts/acceptance/monitoring-independent-v022.json",
+          "sha256": "d3ace5e3e7de49061d4139be88b176d4c1fddc9bcbdd7524a96e44c0924c4a71"
+        },
+        {
+          "path": "agentic-recsys/artifacts/acceptance/tempo-independent-v022.json",
+          "sha256": "c50ea08f191289172e68e9f37f5fb31abf6ef5c7ab2394d8950e1789d2886910"
+        },
+        {
+          "path": "block2-observability/evidence/final-20261126/freeze-index.json",
+          "sha256": "27ea60a6a447366e653aff63b5c6e8ec287f9c921676bae380dfa813cd54e04e"
+        },
+        {
+          "path": "block2-observability/evidence/final-20261126/evidence/final-runs.json",
+          "sha256": "82aed8fc4f1b1d328154148faa9896df7f03ba83ca5be52c2ea26cda4eaa68a4"
+        },
+        {
+          "path": "block2-observability/evidence/final-20261126/evidence/exporter.prom",
+          "sha256": "b6517881e82a3918386f19dc5284c7c364690efd17d24f928ff2622b6f239994"
+        },
+        {
+          "path": "block2-observability/evidence/final-20261126/evidence/selected-alert-delivery.json",
+          "sha256": "726f6ed8ca3d8393b50e43a4ad375b6f15b1a496cdd037d75fa9cf5a85dcab28"
+        }
+      ]
+    },
+    {
+      "id": "A16",
+      "status": "verified",
+      "verification": "Actual accept/reject/restart-resume и8filled bounded screenshots проверены. Fixture metrics не названы measured OneTrans качеством.",
+      "evidence": [
+        {
+          "path": "agentic-recsys/artifacts/acceptance/runtime-three-scenarios-v022.json",
+          "sha256": "6f04064e0c06a7c70b975918dbc3cdf7570000df9351f51c222ec1f62790a570"
+        },
+        {
+          "path": "block2-observability/evidence/final-20261126/evidence/screenshots.json",
+          "sha256": "718849f668721f58931143adf5d2380a014dabb055b47010fd4347616cbbbd74"
+        },
+        {
+          "path": "block2-observability/evidence/final-20261126/screenshots/grafana-infra.png",
+          "sha256": "b23f37375d73b6faa387e9c096e5bd479668c6acb1d07ed9f31a30c8f65fee0e"
+        },
+        {
+          "path": "block2-observability/evidence/final-20261126/screenshots/grafana-models.png",
+          "sha256": "8b0dceece192d3b384e7655e626934f9c67851e31f684be583be80d6f63b6af7"
+        },
+        {
+          "path": "block2-observability/evidence/final-20261126/screenshots/grafana-trace.png",
+          "sha256": "bca4f0e449887bc25500ee0f4bff89493e989655d0cdfdea93b36670ca9000d9"
+        },
+        {
+          "path": "block2-observability/evidence/final-20261126/screenshots/prometheus-targets.png",
+          "sha256": "e8bb524f5007fd2f41dc3c9d4ec37d3b51f1cadb151991ba949f46b2d6cdb9e2"
+        },
+        {
+          "path": "block2-observability/evidence/final-20261126/screenshots/prometheus-alerts.png",
+          "sha256": "4596f0ad5647ef5fe390d2466d5220c9fd3afac6f0d93e9de91ff29d7a07cd6b"
+        },
+        {
+          "path": "block2-observability/evidence/final-20261126/screenshots/alert-delivery.png",
+          "sha256": "e49de4ae1b805db8a693d052f8104423526017886b2e341a5e09260a1646c6a5"
+        },
+        {
+          "path": "block2-observability/evidence/final-20261126/screenshots/structured-logs.png",
+          "sha256": "acd043b7b8cbfd012f32e7feefba8f4aef1af44c0a21ab2a93f43b8753f1b4b9"
+        },
+        {
+          "path": "block2-observability/evidence/final-20261126/screenshots/trajectories.png",
+          "sha256": "e9d6da0ff2c8ef37552eea6288305d46d6416a7940f15ce0af4fbb77ab563244"
+        }
+      ]
+    },
+    {
+      "id": "A17",
+      "status": "verified",
+      "verification": "Два самодостаточных PDF draft с actual inputs и25пунктами визуально проверены; exact source archive включён; defense подготовлен. Final outputs требуют отдельный postcheck.",
+      "evidence": [
+        {
+          "path": "agentic-recsys/artifacts/delivery/draft-finalinputs-v0.2.2/block2-agent.pdf",
+          "sha256": "90e2deea81a732a422041f07174018e296d0e4ec064ce644250454e79e1ca414"
+        },
+        {
+          "path": "agentic-recsys/artifacts/delivery/draft-finalinputs-v0.2.2/pdf-build-manifest.json",
+          "sha256": "f42553b5746121a4edc61af4c080e2604e4d801afce945d7834352d556985a77"
+        },
+        {
+          "path": "agentic-recsys/artifacts/delivery/draft-finalinputs-v0.2.2/experiment-auditor-source.tar.gz",
+          "sha256": "f148996d15d32b80d6c410cc7e935da6772056cea66b7d077a4dcf35c07622fb"
+        },
+        {
+          "path": "agentic-recsys/docs/defense.md",
+          "sha256": "474390d955053a009787b7aed938e2f42c93aafc88b04af873272dde13f37185"
+        },
+        {
+          "path": "agentic-recsys/docs/comparisons.md",
+          "sha256": "7d7cc3a49570d969fb56cab960010a15c5ed683f56186c51e16613ba2bef0579"
+        },
+        {
+          "path": "agentic-recsys/artifacts/acceptance/fresh-draft-visual-proof-v022.json",
+          "sha256": "2aa4e42831c550a9da2c476c0dd6a898bd6f5d9d8ea70945f42bc0a175198b61"
+        }
+      ]
+    },
+    {
+      "id": "R01",
+      "status": "verified",
+      "verification": "Content/ItemCF/UserCF/Hybrid и popularity/attribute affinity реализованы; одинаковый cohort/catalog в6prediction sets независимо проверен.",
+      "evidence": [
+        {
+          "path": "agentic-recsys/artifacts/acceptance/recsys-prior-independent-checks.json",
+          "sha256": "0294b60dcb7cdc99a52a3e185b1168a83270a81ef4de76354b474d458961653c"
+        },
+        {
+          "path": "recsys-ecommerce/src/recsys/models/heuristics.py",
+          "sha256": "fc7582a59e90cdbc099c9d188d15807c4224e8063cf851b67669291f986e260a"
+        },
+        {
+          "path": "recsys-ecommerce/src/recsys/models/popularity.py",
+          "sha256": "4020f6efecf4df743848214565e761eeb112e0dfb8f61a783c2242440998cb03"
+        },
+        {
+          "path": "recsys-ecommerce/src/recsys/models/content.py",
+          "sha256": "e6b763d230273005c0011f977d25a329a044072a05a4037d98a111aa42d80171"
+        },
+        {
+          "path": "recsys-ecommerce/src/recsys/models/item_cf.py",
+          "sha256": "cb7ecfae66b664cbdc7124553cac19e879f83fa6e136558068b90e60b4e33638"
+        },
+        {
+          "path": "recsys-ecommerce/src/recsys/models/user_cf.py",
+          "sha256": "25b8778c69abef5be9e2f6f087118c622ac539509de341cf26e6640d553f7a77"
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "status": "verified",
+      "verification": "31unique papers first publication не ранее2025; normalized dates/IDs независимо сверены; synthesis и selected reading scope явно указаны.",
+      "evidence": [
+        {
+          "path": "agentic-recsys/knowledge/papers.json",
+          "sha256": "81d733017b4940345022e7718be209ccc28ab534a1c7e22127c5b61f763f9f92"
+        },
+        {
+          "path": "agentic-recsys/docs/literature.md",
+          "sha256": "a10c0d1817a20f405464521b2ceb9dc836f0f3d3354781af5a3c4b7b491bf712"
+        },
+        {
+          "path": "swarm-report/block2-papers-2026-11-26.json",
+          "sha256": "d2a9b28f1e55e3a7f4445f13297e9a007e1418a8ce070436c060a1b84b96aa56"
+        },
+        {
+          "path": "agentic-recsys/artifacts/acceptance/preflight-v022.json",
+          "sha256": "d67e967169716f7c45c9cba43a4a3036135eb0f0b2ce41b5bb65a564dde05ed3"
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "status": "verified",
+      "verification": "OneTrans ByteDance2025 имеет primary production evidence; реализация сохраняет unified S/NS, Auto-Split, mixed QKV/FFN, pyramid и cache.",
+      "evidence": [
+        {
+          "path": "swarm-report/block2-fidelity-2026-11-26.md",
+          "sha256": "f4e3235412cc6b6dc3626224c24e3813fec0346c6bb19bdf85a82a1a8a24442c"
+        },
+        {
+          "path": "recsys-ecommerce/docs/block2/fidelity.md",
+          "sha256": "94fd3dbd47cad26d16798d1bf67e651c6d2da46098c5a7bcfbb67b9daa97d529"
+        },
+        {
+          "path": "recsys-ecommerce/src/recsys/models/onetrans.py",
+          "sha256": "90fd39d137db717bc4d25132850ecf3ce8253907300e30dbecad476c91e2d72d"
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "status": "verified",
+      "verification": "Три эпохи на 628416 events, valid-selected checkpoint; полный каталог (26322 items), 1000 frozen users, пять baselines и paired bootstrap проверены 46 checks. Live HTTP использует тот же SHA.",
+      "evidence": [
+        {
+          "path": "agentic-recsys/artifacts/acceptance/recsys-prior-independent-checks.json",
+          "sha256": "0294b60dcb7cdc99a52a3e185b1168a83270a81ef4de76354b474d458961653c"
+        },
+        {
+          "path": "agentic-recsys/artifacts/acceptance/live-recsys-health.json",
+          "sha256": "52de5c194e5f3bd6fa0d8ecdc8eef72c62e259114a492c5512f2c89a0c6ad84d"
+        },
+        {
+          "path": "recsys-ecommerce/artifacts/block2/run-20261126/manifest.json",
+          "sha256": "47af6082d193256b39cd50f578fb7d544a9c2f6998a22f70355b763a1966f0ac"
+        },
+        {
+          "path": "recsys-ecommerce/artifacts/block2/run-20261126/training.json",
+          "sha256": "6ec570ef9c2066dc06bda9932299bc21e5f0b6ff011921a0fe0876d26c24899e"
+        },
+        {
+          "path": "recsys-ecommerce/artifacts/block2/run-20261126/checkpoint.json",
+          "sha256": "b970f9cc2caca2d2dadb711649dab878ff9dcb139f282fc41af3d6ed4419845e"
+        },
+        {
+          "path": "recsys-ecommerce/artifacts/block2/run-20261126/test_onetrans.json",
+          "sha256": "44ace2aa7ffd14784eb0090871092347fc32f1061f73f0f56c1a70a59c10874d"
+        },
+        {
+          "path": "recsys-ecommerce/artifacts/block2/run-20261126/paired_ndcg10.json",
+          "sha256": "4d928f514beb46385e56614f40e95e38625d59f40eae1e6cfb73c81d632cd889"
+        }
+      ]
+    },
+    {
+      "id": "R05",
+      "status": "verified",
+      "verification": "Ограничения, cold start, leakage, sampled alternatives, concentration и mitigation side effects разобраны; проигрыш hybrid открыт, online uplift не заявлен.",
+      "evidence": [
+        {
+          "path": "agentic-recsys/docs/recsys-discussion.md",
+          "sha256": "e3c7258d40d2c426158827ae38aff44c00bd652b89c6095ac1263741c3e7a75c"
+        },
+        {
+          "path": "recsys-ecommerce/docs/block2/onetrans.md",
+          "sha256": "115157e919a766ef4449653d1917054e0686a6f2502d31799488a843fd64e5b0"
+        },
+        {
+          "path": "recsys-ecommerce/artifacts/block2/run-20261126/test_onetrans.json",
+          "sha256": "44ace2aa7ffd14784eb0090871092347fc32f1061f73f0f56c1a70a59c10874d"
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "status": "verified",
+      "verification": "Latency/cache/invalidation/fallback/cold start риски разобраны. Actual checkpoint HTTP smoke100serialrequests и CPU/MPS benchmarks сохранены; production SLA не заявлен.",
+      "evidence": [
+        {
+          "path": "agentic-recsys/docs/recsys-discussion.md",
+          "sha256": "e3c7258d40d2c426158827ae38aff44c00bd652b89c6095ac1263741c3e7a75c"
+        },
+        {
+          "path": "recsys-ecommerce/artifacts/block2/run-20261126/http_smoke.json",
+          "sha256": "c8125367f93c1d86dd0d2844d9dd8bea8d6b670732342d53aa00428ab440333b"
+        },
+        {
+          "path": "recsys-ecommerce/artifacts/block2/run-20261126/benchmark_cpu.json",
+          "sha256": "7339ab7b929fc8e6bf98eeb080fca56b872ba177060b06a72be4a9188a736e70"
+        },
+        {
+          "path": "recsys-ecommerce/artifacts/block2/run-20261126/benchmark_mps.json",
+          "sha256": "74df73dd085bbae069c0e46ab15b0dea55c7268788805885e2227a71eb6913fd"
+        }
+      ]
+    },
+    {
+      "id": "R07",
+      "status": "verified",
+      "verification": "ML ranking/coverage/segments и infra monitoring измерены. CTR/GMV/retention определены для future events/A-B; online business uplift не выдуман.",
+      "evidence": [
+        {
+          "path": "agentic-recsys/docs/recsys-discussion.md",
+          "sha256": "e3c7258d40d2c426158827ae38aff44c00bd652b89c6095ac1263741c3e7a75c"
+        },
+        {
+          "path": "block2-observability/evidence/final-20261126/evidence/exporter.prom",
+          "sha256": "b6517881e82a3918386f19dc5284c7c364690efd17d24f928ff2622b6f239994"
+        },
+        {
+          "path": "block2-observability/evidence/final-20261126/evidence/http/prometheus_targets.response",
+          "sha256": "6f6d0f8f88583993e7591f8928ffd9920126a57c900c9e0bfcbecda2ae0d4b75"
+        },
+        {
+          "path": "recsys-ecommerce/artifacts/block2/run-20261126/http_metrics.prom",
+          "sha256": "e000bf581baaf893ec58b5f2c0c19a70d57d98166854a4f429d403d00020503c"
+        },
+        {
+          "path": "agentic-recsys/artifacts/acceptance/monitoring-independent-v022.json",
+          "sha256": "d3ace5e3e7de49061d4139be88b176d4c1fddc9bcbdd7524a96e44c0924c4a71"
+        }
+      ]
+    },
+    {
+      "id": "R08",
+      "status": "verified",
+      "verification": "RecSys PDF самодостаточен и mandatory remote main независимо проверен; exact source archive включён. Auditor archives local-only. Final PDF postcheck выполняется отдельно.",
+      "evidence": [
+        {
+          "path": "agentic-recsys/artifacts/delivery/draft-finalinputs-v0.2.2/block2-recsys.pdf",
+          "sha256": "c3b084a21b714a213d727c9ee2cc87b92ceecd1121c0a9b850483c80e62197df"
+        },
+        {
+          "path": "agentic-recsys/artifacts/delivery/draft-finalinputs-v0.2.2/delivery-manifest.json",
+          "sha256": "b6c6cd62443d7056341201b040477a9ddb650231117f01349168e78a3c111d36"
+        },
+        {
+          "path": "agentic-recsys/artifacts/delivery/draft-finalinputs-v0.2.2/experiment-auditor-source.tar.gz",
+          "sha256": "f148996d15d32b80d6c410cc7e935da6772056cea66b7d077a4dcf35c07622fb"
+        },
+        {
+          "path": "agentic-recsys/artifacts/acceptance/recsys-publication.json",
+          "sha256": "a6c0a0d90dc6034a26ea251ef8810a1478b9f2b59ce9a8a9635d9c8416d0984a"
+        },
+        {
+          "path": "agentic-recsys/artifacts/acceptance/fresh-draft-visual-proof-v022.json",
+          "sha256": "2aa4e42831c550a9da2c476c0dd6a898bd6f5d9d8ea70945f42bc0a175198b61"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Small decision gate7/13 regression accuracy; no unseen claims.",
+    "Domain report REJECTED for exact truncated floats; judge error correctly overruled by verifier.",
+    "No matched all-strong workflow efficiency gain or online business uplift established.",
+    "OneTrans small next-item adaptation loses to hybrid; no private production replay.",
+    "Part1 source archives local-only; user submits PDFs and defends orally."
+  ],
+  "postbuild_audit_required": true
+}

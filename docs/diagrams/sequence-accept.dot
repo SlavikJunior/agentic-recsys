@@ -1,0 +1,90 @@
+digraph G { label="Sequence: accepted evidence audit"; graph [fontname="Arial", fontsize=16, bgcolor="white", pad=0.2];
+node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11, margin=0.15, color="#32639b", fillcolor="#438dd5", fontcolor="white"];
+edge [fontname="Arial", fontsize=9, color="#58677a", arrowsize=0.7];
+graph [ranksep=0.35, splines=line];
+a0 [label="Operator", group="g0"];
+a1 [label="LangGraph", group="g1"];
+a2 [label="Role LLMs", group="g2"];
+a3 [label="Verifier / store", group="g3"];
+{rank=same; a0;a1;a2;a3;}
+n0_0 [label="", shape=point, width=0.01, group="g0"];
+n0_1 [label="", shape=point, width=0.01, group="g1"];
+n0_2 [label="", shape=point, width=0.01, group="g2"];
+n0_3 [label="", shape=point, width=0.01, group="g3"];
+{rank=same; n0_0;n0_1;n0_2;n0_3;}
+a0 -> n0_0 [style=dashed, arrowhead=none, color="#9aa5b1"];
+a1 -> n0_1 [style=dashed, arrowhead=none, color="#9aa5b1"];
+a2 -> n0_2 [style=dashed, arrowhead=none, color="#9aa5b1"];
+a3 -> n0_3 [style=dashed, arrowhead=none, color="#9aa5b1"];
+n0_0 -> n0_1 [label="1. Submit SHA-pinned task / AC", constraint=false];
+n1_0 [label="", shape=point, width=0.01, group="g0"];
+n1_1 [label="", shape=point, width=0.01, group="g1"];
+n1_2 [label="", shape=point, width=0.01, group="g2"];
+n1_3 [label="", shape=point, width=0.01, group="g3"];
+{rank=same; n1_0;n1_1;n1_2;n1_3;}
+n0_0 -> n1_0 [style=dashed, arrowhead=none, color="#9aa5b1"];
+n0_1 -> n1_1 [style=dashed, arrowhead=none, color="#9aa5b1"];
+n0_2 -> n1_2 [style=dashed, arrowhead=none, color="#9aa5b1"];
+n0_3 -> n1_3 [style=dashed, arrowhead=none, color="#9aa5b1"];
+n1_1 -> n1_2 [label="2. Typed gate + research", constraint=false];
+n2_0 [label="", shape=point, width=0.01, group="g0"];
+n2_1 [label="", shape=point, width=0.01, group="g1"];
+n2_2 [label="", shape=point, width=0.01, group="g2"];
+n2_3 [label="", shape=point, width=0.01, group="g3"];
+{rank=same; n2_0;n2_1;n2_2;n2_3;}
+n1_0 -> n2_0 [style=dashed, arrowhead=none, color="#9aa5b1"];
+n1_1 -> n2_1 [style=dashed, arrowhead=none, color="#9aa5b1"];
+n1_2 -> n2_2 [style=dashed, arrowhead=none, color="#9aa5b1"];
+n1_3 -> n2_3 [style=dashed, arrowhead=none, color="#9aa5b1"];
+n2_1 -> n2_2 [label="3. Independent metrics / risks", constraint=false];
+n3_0 [label="", shape=point, width=0.01, group="g0"];
+n3_1 [label="", shape=point, width=0.01, group="g1"];
+n3_2 [label="", shape=point, width=0.01, group="g2"];
+n3_3 [label="", shape=point, width=0.01, group="g3"];
+{rank=same; n3_0;n3_1;n3_2;n3_3;}
+n2_0 -> n3_0 [style=dashed, arrowhead=none, color="#9aa5b1"];
+n2_1 -> n3_1 [style=dashed, arrowhead=none, color="#9aa5b1"];
+n2_2 -> n3_2 [style=dashed, arrowhead=none, color="#9aa5b1"];
+n2_3 -> n3_3 [style=dashed, arrowhead=none, color="#9aa5b1"];
+n3_2 -> n3_1 [label="4. Structured findings", constraint=false];
+n4_0 [label="", shape=point, width=0.01, group="g0"];
+n4_1 [label="", shape=point, width=0.01, group="g1"];
+n4_2 [label="", shape=point, width=0.01, group="g2"];
+n4_3 [label="", shape=point, width=0.01, group="g3"];
+{rank=same; n4_0;n4_1;n4_2;n4_3;}
+n3_0 -> n4_0 [style=dashed, arrowhead=none, color="#9aa5b1"];
+n3_1 -> n4_1 [style=dashed, arrowhead=none, color="#9aa5b1"];
+n3_2 -> n4_2 [style=dashed, arrowhead=none, color="#9aa5b1"];
+n3_3 -> n4_3 [style=dashed, arrowhead=none, color="#9aa5b1"];
+n4_1 -> n4_2 [label="5. Strong synthesis + independent-family judge", constraint=false];
+n5_0 [label="", shape=point, width=0.01, group="g0"];
+n5_1 [label="", shape=point, width=0.01, group="g1"];
+n5_2 [label="", shape=point, width=0.01, group="g2"];
+n5_3 [label="", shape=point, width=0.01, group="g3"];
+{rank=same; n5_0;n5_1;n5_2;n5_3;}
+n4_0 -> n5_0 [style=dashed, arrowhead=none, color="#9aa5b1"];
+n4_1 -> n5_1 [style=dashed, arrowhead=none, color="#9aa5b1"];
+n4_2 -> n5_2 [style=dashed, arrowhead=none, color="#9aa5b1"];
+n4_3 -> n5_3 [style=dashed, arrowhead=none, color="#9aa5b1"];
+n5_1 -> n5_3 [label="6. Verify bytes, claims and AC", constraint=false];
+n6_0 [label="", shape=point, width=0.01, group="g0"];
+n6_1 [label="", shape=point, width=0.01, group="g1"];
+n6_2 [label="", shape=point, width=0.01, group="g2"];
+n6_3 [label="", shape=point, width=0.01, group="g3"];
+{rank=same; n6_0;n6_1;n6_2;n6_3;}
+n5_0 -> n6_0 [style=dashed, arrowhead=none, color="#9aa5b1"];
+n5_1 -> n6_1 [style=dashed, arrowhead=none, color="#9aa5b1"];
+n5_2 -> n6_2 [style=dashed, arrowhead=none, color="#9aa5b1"];
+n5_3 -> n6_3 [style=dashed, arrowhead=none, color="#9aa5b1"];
+n6_3 -> n6_1 [label="7. Persist expected-SHA facts + accepted episode", constraint=false];
+n7_0 [label="", shape=point, width=0.01, group="g0"];
+n7_1 [label="", shape=point, width=0.01, group="g1"];
+n7_2 [label="", shape=point, width=0.01, group="g2"];
+n7_3 [label="", shape=point, width=0.01, group="g3"];
+{rank=same; n7_0;n7_1;n7_2;n7_3;}
+n6_0 -> n7_0 [style=dashed, arrowhead=none, color="#9aa5b1"];
+n6_1 -> n7_1 [style=dashed, arrowhead=none, color="#9aa5b1"];
+n6_2 -> n7_2 [style=dashed, arrowhead=none, color="#9aa5b1"];
+n6_3 -> n7_3 [style=dashed, arrowhead=none, color="#9aa5b1"];
+n7_1 -> n7_0 [label="8. ACCEPTED report / evidence", constraint=false];
+}

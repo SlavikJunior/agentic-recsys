@@ -1,0 +1,16 @@
+digraph G { rankdir=LR; label="C4 System context: Experiment Auditor"; graph [fontname="Arial", fontsize=16, bgcolor="white", pad=0.2];
+node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11, margin=0.15, color="#32639b", fillcolor="#438dd5", fontcolor="white"];
+edge [fontname="Arial", fontsize=9, color="#58677a", arrowsize=0.7];
+
+owner [label="Experiment owner\n[Person]", fillcolor="#08427b"];
+system [label="Experiment Auditor\n[Software System]\nReviews sources + experiments; accepts/rejects evidence-linked report", fillcolor="#1168bd"];
+recsys [label="RecSys experiment store\n[External Software System]", fillcolor="#777777"];
+llm [label="Local multi-model inference\n[External Software System]", fillcolor="#777777"];
+obs [label="Observability / operator\n[External Software System]", fillcolor="#777777"];
+owner -> system [label="Task, AC and allowed sources [CLI/JSON]"];
+system -> owner [label="Report, verdict, limitations [JSON/PDF]"];
+recsys -> system [label="Measured runs / protocol [read-only files]"];
+system -> llm [label="Schema-constrained requests [HTTP]"];
+system -> obs [label="Trace-linked events / metrics [OTLP/HTTP]"];
+
+}

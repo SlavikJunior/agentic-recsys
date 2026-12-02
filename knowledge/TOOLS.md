@@ -1,0 +1,2 @@
+# Capabilities
+The coordinator reads only declared corpus paths with matching SHA256 via read_source, read_metrics, inspect_protocol. Source IDs are capabilities, not arbitrary filesystem paths. You cannot execute shell, fetch URLs, write global files, choose a different model, or change safety policy. Artifacts are written by the coordinator to separate role directories. An LLM decision cannot override deterministic checks or VM policy.

@@ -1,0 +1,19 @@
+digraph G { rankdir=LR; label="C4 System landscape"; graph [fontname="Arial", fontsize=16, bgcolor="white", pad=0.2];
+node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11, margin=0.15, color="#32639b", fillcolor="#438dd5", fontcolor="white"];
+edge [fontname="Arial", fontsize=9, color="#58677a", arrowsize=0.7];
+
+user [label="Experiment owner\n[Person]", fillcolor="#08427b"];
+auditor [label="Experiment Auditor\n[Software System]\nEvidence-linked decisions"];
+recsys [label="RecSys platform\n[Software System]\nTrain / evaluate / serve OneTrans"];
+papers [label="arXiv / publisher corpus\n[External System]", fillcolor="#777777"];
+models [label="Local inference service\n[Software System]\nQwen / SmolLM"];
+monitor [label="Observability platform\n[Software System]\nMetrics / traces / alerts"];
+user -> auditor [label="Submits audit task / reads verdict"];
+user -> recsys [label="Runs declared experiments"];
+papers -> auditor [label="Curated source snapshots"];
+recsys -> auditor [label="SHA-pinned measured JSON"];
+auditor -> models [label="Typed model requests [HTTP]"];
+auditor -> monitor [label="Events / OTel / Prometheus"];
+recsys -> monitor [label="Serving and model metrics"];
+
+}

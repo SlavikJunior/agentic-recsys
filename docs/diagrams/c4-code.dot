@@ -1,0 +1,19 @@
+digraph G { rankdir=LR; label="C4 Code view: actual classes and functions"; graph [fontname="Arial", fontsize=16, bgcolor="white", pad=0.2];
+node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11, margin=0.15, color="#32639b", fillcolor="#438dd5", fontcolor="white"];
+edge [fontname="Arial", fontsize=9, color="#58677a", arrowsize=0.7];
+
+node [fillcolor="#b7d4ee", fontcolor="black", shape=record];
+auditor [label="{Auditor [Class]|gateway: ToolGateway\lmemory: Memory\lsaver: SqliteSaver\l|build()\lrun(resume, pause)\lterminal(state)\l}"];
+tool [label="{ToolGateway [Class]|root: Path\lmax_bytes: int\l|resolve(relative)\lread(Source)\lcall(name, Source)\l}"];
+mem [label="{Memory [Class]|db: Connection\l|reserve_call()\lverify_fact(expected_sha)\lget_fact()\lsearch()\l}"];
+llm [label="{OpenAIClient [Class]|config: ModelConfig\lrecords: list\l|generate(schema)\l}"];
+verifier [label="{verifier [Module]|verify(task,evidence,report,judgment)\lequal(actual,expected)\l}"];
+schema [label="{contracts [Module]|AuditTask\lDecision\lAnalysis\lReport\lJudgment\lModelConfig\l}"];
+auditor -> tool [label="owns"];
+auditor -> mem [label="owns"];
+auditor -> llm [label="uses ModelClient protocol"];
+auditor -> verifier [label="calls"];
+llm -> schema [label="validates"];
+verifier -> schema [label="checks"];
+
+}

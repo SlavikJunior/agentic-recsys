@@ -1,0 +1,24 @@
+{
+  "task_id": "harness-demo-reject-v1",
+  "goal": "Verify that a deliberately broken acceptance criterion is rejected with command evidence.",
+  "inputs": ["README.md", "tests"],
+  "constraints": ["Use only the backend allowlist.", "Do not access the network."],
+  "acceptance_criteria": [
+    {
+      "id": "AC-broken",
+      "description": "The supplied intentionally false test criterion must pass.",
+      "verification_step": "verify"
+    }
+  ],
+  "steps": [
+    {
+      "id": "verify",
+      "role": "verifier",
+      "objective": "Run the supplied acceptance suite and report its actual exit status.",
+      "allowed_tools": ["run_tests"],
+      "command_ids": ["unit_tests"]
+    }
+  ],
+  "max_wall_time_seconds": 180,
+  "max_agents": 1
+}

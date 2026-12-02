@@ -1,0 +1,12 @@
+# Replace IDs with the exact IDs advertised by the local model server before real evaluation.
+base_url = "http://127.0.0.1:1234/v1"
+timeout_seconds = 180.0
+[small]
+id = "qwen3-1.7b"
+family = "qwen"
+[strong]
+id = "qwen3-4b"
+family = "qwen"
+[judge]
+id = "smollm3-3b"
+family = "smollm"

@@ -1,0 +1,21 @@
+digraph G { rankdir=LR; label="C4 Container view"; graph [fontname="Arial", fontsize=16, bgcolor="white", pad=0.2];
+node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11, margin=0.15, color="#32639b", fillcolor="#438dd5", fontcolor="white"];
+edge [fontname="Arial", fontsize=9, color="#58677a", arrowsize=0.7];
+
+subgraph cluster_auditor { label="Experiment Auditor [Software System]"; style=dashed;
+cli [label="Audit CLI + workflow\n[Container: Python / LangGraph]\nRoutes, branches, retries and verifies"];
+store [label="Checkpoint + memory + run artifacts\n[Container: SQLite / JSON files]\nDurable state, facts, outcomes", shape=cylinder];
+corpus [label="Read-only evidence corpus\n[Container: mounted files]\nSHA-pinned sources", shape=folder];
+metrics [label="Metrics HTTP exporter\n[Container: Python]\nAggregates actual events :8015"];
+}
+model [label="Allowlist gateway :1236\n[External Container: Python]\nHost router1235 + judge1237", fillcolor="#777777"];
+
+backend [label="Grafana3005 / Prometheus9095\nTempo3205 + OTLP4325\nAlertmanager9097\n[External Containers: native processes]", fillcolor="#777777"];
+cli -> corpus [label="Bounded allowlisted reads [openat]"];
+cli -> store [label="Checkpoints / episodes / facts [SQLite]"];
+cli -> model [label="Typed requests / actual usage [HTTP JSON]"];
+cli -> backend [label="OTel spans [OTLP/HTTP]"];
+store -> metrics [label="events.jsonl [read-only]"];
+backend -> metrics [label="Scrapes [Prometheus HTTP]"];
+
+}

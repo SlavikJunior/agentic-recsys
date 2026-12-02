@@ -1,0 +1,25 @@
+digraph G { rankdir=LR; label="C4 Component view: audit runtime"; graph [fontname="Arial", fontsize=16, bgcolor="white", pad=0.2];
+node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11, margin=0.15, color="#32639b", fillcolor="#438dd5", fontcolor="white"];
+edge [fontname="Arial", fontsize=9, color="#58677a", arrowsize=0.7];
+
+subgraph cluster_runtime { label="Audit CLI + workflow [Container: Python]"; style=dashed;
+node [fillcolor="#85bbf0", fontcolor="black"];
+cli [label="cli.main\n[Component]\nValidates operator configuration"];
+contracts [label="contracts\n[Component]\nStrict task/decision/report schemas"];
+coordinator [label="workflow.Auditor\n[Component]\nDAG / join / bounded repair"];
+tools [label="tools.ToolGateway\n[Component]\nPaths / byte limits / SHA"];
+client [label="llm.OpenAIClient\n[Component]\nSchema HTTP + model binding"];
+verify [label="verifier.verify\n[Component]\nAC / claims / typed byte binding"];
+memory [label="memory.Memory\n[Component]\nEpisodes + verified facts"];
+telemetry [label="telemetry.Telemetry\n[Component]\nEvents + spans"];
+}
+cli -> contracts [label="Parses task / model config"];
+cli -> coordinator [label="Invokes / resumes"];
+coordinator -> client [label="Requests role output"];
+coordinator -> tools [label="Reads source capabilities"];
+coordinator -> verify [label="Checks report + judge"];
+coordinator -> memory [label="Reserves budget / stores verified facts"];
+coordinator -> telemetry [label="Emits linked events"];
+client -> contracts [label="Validates returned JSON"];
+
+}
