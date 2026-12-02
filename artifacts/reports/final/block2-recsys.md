@@ -11,7 +11,7 @@
 | Преподаватель | Коростелева Диана Маратовна |
 | Команда | не формировалась — все этапы выполнены самостоятельно |
 
-Исходный RecSys репозиторий: [SlavikJunior/recsys-ecommerce](https://github.com/SlavikJunior/recsys-ecommerce).
+Исходный RecSys репозиторий: [https://github.com/SlavikJunior/recsys-ecommerce](https://github.com/SlavikJunior/recsys-ecommerce).
 
 ## Стек
 

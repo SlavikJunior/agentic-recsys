@@ -54,6 +54,128 @@ ROLES_TABLE = """
 
 """
 
+CODE_CONTRACTS = '''```python
+class Source(StrictModel):
+    id: str = Field(pattern=r"^[A-Za-z0-9_-]{1,80}$")
+    path: str = Field(min_length=1, max_length=500)
+    kind: Literal["text", "metrics", "protocol"]
+    sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+
+
+class Criterion(StrictModel):
+    id: str = Field(pattern=r"^[A-Za-z0-9_-]{1,80}$")
+    description: str = Field(min_length=1, max_length=2000)
+    source_id: str
+    pointer: str = ""
+    expected: str | float | int | bool | None = None
+
+
+class AuditTask(StrictModel):
+    id: str = Field(pattern=r"^[A-Za-z0-9_-]{1,80}$")
+    question: str = Field(min_length=1, max_length=8000)
+    sources: list[Source] = Field(min_length=1, max_length=20)
+    criteria: list[Criterion] = Field(min_length=1, max_length=20)
+    budget: Budget = Field(default_factory=Budget)
+
+    @model_validator(mode="after")
+    def references(self) -> AuditTask:
+        ids = [s.id for s in self.sources]
+        ac_ids = [ac.id for ac in self.criteria]
+        if len(ids) != len(set(ids)) or len(ac_ids) != len(set(ac_ids)):
+            raise ValueError("Source and criterion IDs must be unique")
+        if any(ac.source_id not in ids for ac in self.criteria):
+            raise ValueError("Criterion references an unknown source")
+        return self
+```'''
+
+CODE_GRAPH = '''```python
+def build(self) -> Any:
+    graph = StateGraph(AuditState)
+    graph.add_node("gate", self.gate)
+    graph.add_node("research", self.research)
+    graph.add_node("metrics", lambda state: self.analyst("metrics", state))
+    graph.add_node("risks", lambda state: self.analyst("risks", state))
+    graph.add_node("synthesis", self.synthesize)
+    graph.add_node("judge", self.judge)
+    graph.add_node("verifier", self.verifier)
+    graph.add_node("terminal", self.terminal)
+    graph.add_edge(START, "gate")
+    graph.add_conditional_edges(
+        "gate",
+        lambda state: "research" if state["gate"]["allowed"] else "terminal",
+        ["research", "terminal"],
+    )
+    graph.add_edge("research", "metrics")
+    graph.add_edge("research", "risks")
+    graph.add_edge(["metrics", "risks"], "synthesis")
+    graph.add_edge("synthesis", "judge")
+    graph.add_edge("judge", "verifier")
+    graph.add_conditional_edges(
+        "verifier",
+        lambda state: (
+            "synthesis"
+            if state["errors"] and state["attempt"] <= self.task.budget.max_retries
+            else "terminal"
+        ),
+        ["synthesis", "terminal"],
+    )
+    graph.add_edge("terminal", END)
+    return graph.compile(checkpointer=self.saver)
+```'''
+
+CODE_TOOL = '''```python
+class ToolGateway:
+    def __init__(self, corpus_root: Path, max_bytes: int = 250_000) -> None:
+        self.root = corpus_root.resolve(strict=True)
+        self.max_bytes = max_bytes
+
+    def resolve(self, relative: str) -> Path:
+        path = Path(relative)
+        if path.is_absolute() or ".." in path.parts:
+            raise ToolDenied("Only relative paths without traversal are permitted")
+        target = (self.root / path).resolve(strict=True)
+        if not target.is_relative_to(self.root) or not target.is_file():
+            raise ToolDenied("Source escapes the corpus or is not a regular file")
+        return target
+
+    def call(self, name: str, source: Source) -> dict[str, Any]:
+        allowed = {
+            "read_source": "text",
+            "read_metrics": "metrics",
+            "inspect_protocol": "protocol",
+        }
+        if name not in allowed or source.kind != allowed[name]:
+            raise ToolDenied("Tool is not allowlisted for this source")
+        return self.read(source)
+```'''
+
+CODE_HARNESS = '''```python
+class TaskStep(ContractModel):
+    id: str = Field(pattern=r"^[A-Za-z0-9_-]{1,80}$")
+    role: Literal["researcher", "implementer", "verifier", "reviewer"]
+    objective: str = Field(min_length=1, max_length=2000)
+    depends_on: list[str] = Field(default_factory=list)
+    allowed_tools: list[
+        Literal["read_file", "search", "apply_patch", "run_tests", "git_diff"]
+    ]
+    write_paths: list[str] = Field(default_factory=list)
+    command_ids: list[str] = Field(default_factory=list)
+    max_retries: int = Field(default=0, ge=0, le=1)
+    repair_on_verifier_failure: bool = False
+
+    @model_validator(mode="after")
+    def safe_write_scope(self) -> TaskStep:
+        normalized: set[str] = set()
+        for item in self.write_paths:
+            path = Path(item)
+            if path.is_absolute() or not item or ".." in path.parts or item.startswith("."):
+                raise ValueError(f"Invalid write scope: {item}")
+            normalized.add(path.as_posix().rstrip("/"))
+        if len(normalized) != len(self.write_paths):
+            raise ValueError("Write scopes must be unique")
+        return self
+```'''
+
 
 def read_json(path: Path) -> Any:
     return json.loads(path.read_text()) if path.is_file() else None
@@ -448,9 +570,43 @@ def build_reports(
             "Наличие рисунков и кода не заменяет измерений.\n\n"
         )
     agent = TITLE_PAGE + "# Блок 2. Часть 1: мультиагентная система\n\n" + common
+    agent += ROLES_TABLE
+    agent += (
+        "Репозиторий проекта: "
+        "[https://github.com/SlavikJunior/agentic-recsys]"
+        "(https://github.com/SlavikJunior/agentic-recsys).\n\n"
+        "Исходники runtime и observability не публикуются отдельными репозиториями: "
+        "они входят в пакет `artifacts/delivery/final-v0.2.3/` архивами "
+        "`block2-runtime-source.tar.gz` и `block2-observability-source.tar.gz`; "
+        "evidence — `block2-evidence.tar.gz`, контрольные суммы — `SHA256SUMS`.\n\n"
+    )
     agent += agent_measurements + "\n" + section(project / "docs/spec.md")
     agent += "\n" + section(project / "docs/harness.md")
     agent += "\n" + section(project / "docs/comparisons.md")
+    agent += (
+        "\n# Фрагменты кода\n\n"
+        "Ниже — реальные фрагменты из `src/experiment_auditor`, а не псевдокод. "
+        "Они показывают границы, на которых держится проверяемость: строгие "
+        "контракты, явный LangGraph-граф, allowlist инструментов и scoped "
+        "write paths в coding harness.\n\n"
+        "## Контракт audit-задачи\n\n"
+        "`contracts.py`: `extra=\"forbid\"`, `strict=True` и валидаторы не дают "
+        "передать неизвестное поле, дубликат ID или критерий со ссылкой на "
+        "неизвестный источник.\n\n" + CODE_CONTRACTS + "\n\n"
+        "## Граф выполнения\n\n"
+        "`workflow.py`: gate может сразу завершить run, research расходится на "
+        "два независимых анализа, а verifier либо принимает результат, либо "
+        "возвращает его на ограниченную исправительную итерацию.\n\n"
+        + CODE_GRAPH + "\n\n"
+        "## Шлюз к недоверенным источникам\n\n"
+        "`tools.py`: путь обязан остаться внутри corpus root, инструмент — "
+        "входить в allowlist для данного типа источника, а SHA256 проверяется "
+        "до разбора содержимого.\n\n" + CODE_TOOL + "\n\n"
+        "## Контракт шага coding harness\n\n"
+        "`harness.py`: роль, зависимости, разрешённые инструменты, команды и "
+        "write scopes заданы до запуска; абсолютные пути, `..` и скрытые "
+        "каталоги отклоняются валидатором.\n\n" + CODE_HARNESS + "\n"
+    )
     agent += "\n# Архитектурные диаграммы\n\n"
     agent += (
         "Семь C4 видов следуют [официальному перечню C4](https://c4model.com/diagrams); "
@@ -479,18 +635,42 @@ def build_reports(
         workspace / "block2-observability/screenshots",
     ]
     screenshots = [p for root in screenshot_roots for p in sorted(root.glob("*.png"))]
-    agent += "\n# Screenshots фактического стенда\n\n"
+    agent += "\n# Скрины фактического стенда (screenshots)\n\n"
     if not screenshots:
         agent += "Скриншоты живых заполненных dashboards/logs/traces пока не представлены.\n"
     for image in screenshots:
         agent += f"\n![Captured view: {image.stem}]({image})\n"
         files.append(image)
     agent += "\n" + section(project / "docs/defense.md")
+    agent += (
+        "\n# Выводы\n\n"
+        "Система собрана как проверяемый DAG, а не как свободный чат: gate, "
+        "research, два независимых аналитика, synthesis, judge и "
+        "детерминированный verifier. Главный результат — не «агент ответил», а "
+        "то, что ответ либо подтверждён по каждому критерию, либо отклонён. Это "
+        "подтверждают четыре E2E-прогона: accept, reject, resume и отдельный "
+        "domain-run, который был отклонён из-за exact-value расхождения "
+        "7.8e-17.\n\n"
+        "Измерения на 13 кейсах показали заметный разрыв между моделями: 7/13 у "
+        "Qwen3-1.7B, 11/13 у Qwen3-4B и 12/13 у SmolLM3-3B. Поэтому "
+        "small/strong/judge — это фиксированные роли, а не взаимозаменяемые "
+        "вызовы. При этом routing-эксперимент не доказал экономию: matched "
+        "all-strong workflow не выполнялся, поэтому выигрыш по latency и "
+        "стоимости не заявлен.\n\n"
+        "Отдельный coding harness проверен в QEMU на accept/reject/smoke. Он не "
+        "даёт LLM произвольный shell: команды, write scopes и verifier заданы "
+        "контрактом. Ограничения тоже честные: живой review-прогон не выполнен, "
+        "retry E2E не проведён, fixture небольшой, а VM-изоляция подтверждена "
+        "для конкретной конфигурации, а не как универсальная сертификация. "
+        "Следующие шаги — tolerance для метрик, полноценный matched routing "
+        "benchmark и review E2E.\n"
+    )
     recsys = (
         "# Блок 2. Часть 2: современная RecSys\n\n"
         + ROLES_TABLE
         + "Исходный RecSys репозиторий: "
-        "[SlavikJunior/recsys-ecommerce](https://github.com/SlavikJunior/recsys-ecommerce).\n\n"
+        + "[https://github.com/SlavikJunior/recsys-ecommerce]"
+        + "(https://github.com/SlavikJunior/recsys-ecommerce).\n\n"
         + "## Стек\n\n"
         + "Python 3.12, PyTorch (OneTrans), numpy/pandas/scipy, FastAPI/uvicorn, "
         + "pytest и ruff, Docker Compose, Prometheus/Grafana/Alertmanager, "
